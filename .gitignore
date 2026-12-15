@@ -1,0 +1,4 @@
+# Private files that must never be published
+*.docx
+photo-originals/
+DEPLOY.md

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AerospaceBob</title>
+  <meta name="description" content="AerospaceBob — If it wasn’t for aviation, I wouldn’t be doing aviation!">
+  <link rel="icon" href="images/logo.jpg">
+  <style>
+    :root {
+      --bg: #070b16;
+      --bg-2: #0d1426;
+      --card: #111a30;
+      --line: #22304f;
+      --text: #e6ecf7;
+      --muted: #9aa8c2;
+      --accent: #ff8a3d;
+      --accent-2: #5cc8ff;
+      --max: 1040px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent-2); }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Nav ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(7, 11, 22, 0.8);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .logo { font-weight: 800; letter-spacing: .02em; text-decoration: none; color: var(--text); font-size: 1.15rem; }
+    .logo span { color: var(--accent); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; overflow: hidden;
+      min-height: 88vh; display: flex; align-items: center;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 110%, rgba(255, 138, 61, .25), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 20% 0%, rgba(92, 200, 255, .15), transparent 60%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    }
+    .stars, .stars::after {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 25% 70%, #fff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 40% 35%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 55% 80%, #cfe 50%, transparent 51%),
+        radial-gradient(1px 1px at 65% 15%, #fff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 80% 55%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 90% 30%, #fec 50%, transparent 51%),
+        radial-gradient(1px 1px at 15% 90%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 72% 92%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 33% 8%, #fff 50%, transparent 51%);
+      background-size: 420px 420px;
+      opacity: .7;
+    }
+    .stars::after { content: ""; background-size: 260px 260px; opacity: .45; animation: drift 120s linear infinite; }
+    @keyframes drift { to { background-position: 0 -520px; } }
+
+
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo img { width: 38px; height: 38px; border-radius: 50%; background: #fff; object-fit: contain; padding: 2px; }
+    .hero .wrap { display: flex; align-items: center; justify-content: space-between; gap: 40px; width: 100%; }
+    .mascot {
+      position: relative; z-index: 1; flex: 0 0 auto;
+      width: min(440px, 42vw); border-radius: 28px;
+      background: #fff; padding: 22px;
+      box-shadow: 0 0 0 8px rgba(255, 138, 61, .25), 0 0 80px rgba(92, 200, 255, .25);
+      animation: float 6s ease-in-out infinite alternate;
+    }
+    .mascot img { width: 100%; height: auto; display: block; }
+    @keyframes float { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-18px) rotate(3deg); } }
+    .hero-content { position: relative; z-index: 1; max-width: 640px; }
+    .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; }
+    h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1.05; margin: .3em 0 .35em; letter-spacing: -.02em; }
+    h1 span { background: linear-gradient(90deg, var(--accent), #ffd08a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .slogan {
+      margin: 0 0 .8em; padding-left: 16px; border-left: 3px solid var(--accent);
+      font-size: clamp(1.2rem, 2.4vw, 1.55rem); font-style: italic; font-weight: 600; color: #ffd9b8;
+    }
+    .lead { font-size: 1.2rem; color: var(--muted); margin: 0 0 2em; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 96px 0; border-top: 1px solid var(--line); }
+    section h2 { font-size: 2rem; margin: 0 0 .4em; letter-spacing: -.01em; }
+    .section-lead { color: var(--muted); max-width: 640px; margin: 0 0 40px; }
+
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px;
+    }
+    .card .icon { font-size: 1.8rem; }
+    .card h3 { margin: .4em 0 .3em; font-size: 1.15rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .97rem; }
+
+
+    .week { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .week .card { padding: 32px; }
+    .days { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+    .org { font-size: clamp(2.6rem, 6vw, 3.6rem); font-weight: 800; line-height: 1.1; margin: .15em 0 .1em; color: var(--accent); }
+
+    /* ---------- Builds ---------- */
+    .badge {
+      display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: .85rem; font-weight: 700;
+      background: rgba(255, 138, 61, .15); color: var(--accent); border: 1px solid rgba(255, 138, 61, .45);
+    }
+    .note { margin: 1.2em 0 0; color: var(--muted); font-style: italic; }
+
+    .builds { display: grid; gap: 24px; }
+    .build {
+      display: grid; grid-template-columns: 1.1fr 1fr; overflow: hidden;
+      background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+    }
+    .build-photo {
+      min-height: 300px;
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(92, 200, 255, .25), transparent 60%),
+        linear-gradient(160deg, #1a2747, #0b1120);
+    }
+    .build-photo { position: relative; }
+    .build-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .build-info { padding: 32px; display: flex; flex-direction: column; justify-content: center; }
+    .tail {
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: .04em; line-height: 1;
+      color: var(--accent);
+    }
+    .model { font-size: 1.3rem; font-weight: 700; margin: .35em 0 1.1em; }
+    .facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; }
+    .facts dt { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; padding-top: 2px; }
+    .facts dd { margin: 0; font-weight: 600; }
+
+    .contact { text-align: center; }
+    .email { margin: 0; font-size: clamp(1.3rem, 3.5vw, 2rem); font-weight: 700; color: var(--accent); word-break: break-word; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: .9rem; text-align: center; }
+
+    @media (max-width: 720px) {
+      section { padding: 64px 0; }
+      .build { grid-template-columns: 1fr; }
+      .build-photo { min-height: 220px; }
+      .hero .wrap { flex-direction: column-reverse; align-items: flex-start; padding-top: 40px; padding-bottom: 40px; }
+      .mascot { width: min(300px, 80vw); padding: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <div class="logo"><img src="images/logo.jpg" alt=""><span class="logo-text">Aerospace<span>Bob</span></span></div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="stars"></div>
+
+
+    <div class="wrap">
+      <div class="hero-content">
+        <div class="eyebrow">Aerospace · Aviation · Engineering</div>
+        <!-- EDIT: your headline -->
+        <h1>Welcome to <span>AerospaceBob</span></h1>
+        <p class="slogan">“If it wasn’t for aviation, I wouldn’t be doing aviation!”</p>
+        <p class="slogan">“Home is where the hanger is.”</p>
+      </div>
+      <div class="mascot"><img src="images/logo.jpg" alt="AerospaceBob mascot: a cartoon aviator with goggles and strapped-on wings"></div>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="builds">
+      <div class="wrap">
+        <h2>Aircraft Builds</h2>
+        <p class="section-lead">Airplanes I've built.</p>
+        <div class="builds">
+          <article class="build">
+            <div class="build-photo"><img src="images/rv7-ramp.jpg" alt="Van’s RV-7 N770RV parked on the ramp outside the hangar" loading="lazy"></div>
+            <div class="build-info">
+              <div class="tail">N770RV</div>
+              <div class="model">Van&rsquo;s RV-7</div>
+              <dl class="facts">
+                <dt>First flight</dt><dd>November 2017</dd>
+              </dl>
+            </div>
+          </article>
+          <article class="build">
+            <div class="build-photo"><img style="object-position: 50% 48%" src="images/bearhawk.jpg" alt="Bearhawk LSA N810RL fuselage frame on a build stand in the hangar" loading="lazy"></div>
+            <div class="build-info">
+              <div class="tail">N810RL</div>
+              <div class="model">Bearhawk LSA (Modified)</div>
+              <dl class="facts">
+                <dt>Status</dt><dd><span class="badge">In progress</span></dd>
+              </dl>
+              <p class="note">Bought wrapped up in a ball. Still unwrapping it!</p>
+            </div>
+          </article>
+          <!-- To add another build, copy the whole <article class="build"> … </article> block above -->
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <h2>What I do</h2>
+        <div class="grid week">
+          <div class="card">
+            <div class="days">Monday &ndash; Friday</div>
+            <div class="org">FAA</div>
+            <p>Federal Aviation Administration</p>
+          </div>
+          <div class="card">
+            <div class="days">Saturday &amp; Sunday</div>
+            <div class="org">EAA</div>
+            <p>Experimental Aircraft Association</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p class="email">&#65;&#101;&#114;&#111;&#115;&#112;&#97;&#99;&#101;&#66;&#111;&#98;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year">2026</span> AerospaceBob.com</div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
